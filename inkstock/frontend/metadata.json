@@ -1,0 +1,6 @@
+{
+  "name": "ChromaGestão — Estoque para Loja de Tintas",
+  "description": "Sistema de gerenciamento de estoque, movimentações e orçamentos para loja de tintas em HTML, CSS e JavaScript puro.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

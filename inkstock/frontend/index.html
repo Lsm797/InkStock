@@ -1,0 +1,475 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>InkStock — Estoque para Loja de Tintas</title>
+    <meta
+      name="description"
+      content="Sistema de gerenciamento de estoque, movimentações e orçamentos para loja de tintas."
+    />
+    <meta property="og:title" content="InkStock — Estoque para Loja de Tintas" />
+    <meta
+      property="og:description"
+      content="Sistema de gerenciamento de estoque, movimentações e orçamentos para loja de tintas."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="icon" type="image/jpeg" href="/assets/aistudio/Gemini_Generated_Image_ex7l9yex7l9yex7l_b04b4e5c.jpg" />
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <div id="appShell" class="app-shell">
+      <div id="sidebarBackdrop" class="sidebar-backdrop" hidden></div>
+
+      <!-- Sidebar de Navegação -->
+      <aside id="sidebar" class="sidebar" aria-label="Menu principal">
+        <div class="sidebar-brand">
+          <div class="brand-lockup">
+            <div class="brand-logo-wrap">
+              <img
+                src="/assets/aistudio/Gemini_Generated_Image_ex7l9yex7l9yex7l_b04b4e5c.jpg"
+                alt="InkStock"
+                class="brand-logo-img"
+              />
+            </div>
+            <span id="sidebarStoreName" class="brand-store">Casa das Tintas InkStock</span>
+          </div>
+          <button
+            type="button"
+            id="closeSidebarBtn"
+            class="icon-btn mobile-only"
+            aria-label="Fechar menu lateral"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M18 6 6 18M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <nav class="sidebar-nav" aria-label="Seções do sistema">
+          <button type="button" class="nav-item active" data-nav="dashboard" aria-current="page">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <rect width="7" height="9" x="3" y="3" rx="1"/>
+              <rect width="7" height="5" x="14" y="3" rx="1"/>
+              <rect width="7" height="9" x="14" y="12" rx="1"/>
+              <rect width="7" height="5" x="3" y="16" rx="1"/>
+            </svg>
+            <span>Dashboard</span>
+          </button>
+          <button type="button" class="nav-item" data-nav="produtos">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="m7.5 4.27 9 5.15"/>
+              <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/>
+              <path d="m3.3 7 8.7 5 8.7-5"/>
+              <path d="M12 22V12"/>
+            </svg>
+            <span>Produtos</span>
+          </button>
+          <button type="button" class="nav-item" data-nav="categorias">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M12 2H2v10l9.29 9.29a1 1 0 0 0 1.41 0l8.59-8.59a1 1 0 0 0 0-1.41Z"/>
+              <path d="M7 7h.01"/>
+            </svg>
+            <span>Categorias</span>
+          </button>
+          <button type="button" class="nav-item" data-nav="estoque">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M12 3v12"/>
+              <path d="m8 11 4 4 4-4"/>
+              <path d="M8 5H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-4"/>
+            </svg>
+            <span>Estoque</span>
+          </button>
+          <button type="button" class="nav-item" data-nav="orcamentos">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+              <path d="M14 2v6h6"/>
+              <path d="M16 13H8"/>
+              <path d="M16 17H8"/>
+              <path d="M10 9H8"/>
+            </svg>
+            <span>Orçamentos</span>
+          </button>
+          <button type="button" class="nav-item" data-nav="historico">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+              <path d="M3 3v5h5"/>
+              <path d="M12 7v5l4 2"/>
+            </svg>
+            <span>Histórico</span>
+          </button>
+          <button type="button" class="nav-item" data-nav="configuracoes">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/>
+              <circle cx="12" cy="12" r="3"/>
+            </svg>
+            <span>Configurações</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-footer">
+          <div class="sidebar-summary">
+            <span class="summary-label">Resumo do catálogo</span>
+            <div class="summary-stats">
+              <span><strong id="sidebarTotalProducts" class="mono">0</strong> SKUs</span>
+              <span aria-hidden="true">·</span>
+              <span><strong id="sidebarAlertCount" class="mono">0</strong> alertas</span>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Área Principal -->
+      <div class="app-main">
+        <header class="topbar">
+          <div class="topbar-left">
+            <button
+              type="button"
+              id="openSidebarBtn"
+              class="icon-btn mobile-only"
+              aria-label="Abrir menu lateral"
+            >
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="3" y1="6" x2="21" y2="6" />
+                <line x1="3" y1="12" x2="21" y2="12" />
+                <line x1="3" y1="18" x2="21" y2="18" />
+              </svg>
+            </button>
+            <div class="topbar-heading">
+              <span class="topbar-system">InkStock</span>
+              <span class="topbar-sep" aria-hidden="true">/</span>
+              <h1 id="pageTitle" class="page-title">Dashboard</h1>
+            </div>
+          </div>
+
+          <div class="topbar-search-wrap" id="topbarSearchWrap">
+            <label for="globalSearchInput" class="sr-only">Pesquisar no sistema</label>
+            <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <circle cx="11" cy="11" r="8" />
+              <path d="m21 21-4.3-4.3" />
+            </svg>
+            <input
+              id="globalSearchInput"
+              type="search"
+              class="topbar-search"
+              placeholder="Buscar por nome, SKU, marca ou categoria..."
+              autocomplete="off"
+            />
+          </div>
+
+          <div class="topbar-right">
+            <div class="notification-anchor">
+              <button
+                type="button"
+                id="notificationsBtn"
+                class="icon-btn notification-btn"
+                aria-label="Notificações de estoque"
+                aria-expanded="false"
+                aria-controls="notificationsPopover"
+              >
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/>
+                  <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>
+                </svg>
+                <span id="notificationsCount" class="notification-count" hidden>0</span>
+              </button>
+
+              <div id="notificationsPopover" class="notifications-popover" role="region" aria-label="Alertas de estoque" hidden>
+                <div class="popover-header">
+                  <h2>Alertas de Estoque</h2>
+                  <button type="button" id="goToStockFromAlerts" class="text-link">Ver estoque</button>
+                </div>
+                <div id="notificationsList" class="popover-list"></div>
+              </div>
+            </div>
+
+            <div class="user-profile">
+              <div id="userAvatar" class="user-avatar" aria-hidden="true">LG</div>
+              <div class="user-meta">
+                <span id="headerUserName" class="user-name">Gerente de Loja</span>
+                <span id="headerUserRole" class="user-role">Operação Comercial</span>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <main id="mainContent" class="main-content" tabindex="-1">
+          <!-- Conteúdo dinâmico das telas -->
+        </main>
+      </div>
+    </div>
+
+    <!-- Modal: Cadastro / Edição de Produto -->
+    <div id="productModalBackdrop" class="modal-backdrop" hidden>
+      <div
+        id="productModal"
+        class="modal modal-lg"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="productModalTitle"
+      >
+        <div class="modal-header">
+          <div>
+            <h2 id="productModalTitle" class="modal-title">Cadastrar Produto</h2>
+            <p class="modal-subtitle">Preencha os dados técnicos e comerciais da tinta ou acessório.</p>
+          </div>
+          <button type="button" class="icon-btn" data-close-modal="productModalBackdrop" aria-label="Fechar janela de produto">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M18 6 6 18M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <form id="productForm" novalidate class="modal-body">
+          <input type="hidden" id="prodId" />
+
+          <div class="form-layout-grid">
+            <div class="form-fields-col">
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label for="prodName">Nome do produto <span class="req">*</span></label>
+                  <input id="prodName" type="text" required placeholder="Ex: Acrílico Fosco Premium Branco Neve" />
+                </div>
+                <div class="form-group">
+                  <label for="prodSku">Código / SKU <span class="req">*</span></label>
+                  <input id="prodSku" type="text" required placeholder="Ex: SUV-ACF-18L" class="mono" />
+                </div>
+              </div>
+
+              <div class="form-row-3">
+                <div class="form-group">
+                  <label for="prodCategory">Categoria <span class="req">*</span></label>
+                  <select id="prodCategory" required>
+                    <option value="">Selecione...</option>
+                    <option value="Tinta Acrílica">Tinta Acrílica</option>
+                    <option value="Esmalte Sintético">Esmalte Sintético</option>
+                    <option value="Tinta Látex PVA">Tinta Látex PVA</option>
+                    <option value="Textura e Massa">Textura e Massa</option>
+                    <option value="Verniz e Stain">Verniz e Stain</option>
+                    <option value="Impermeabilizante">Impermeabilizante</option>
+                    <option value="Acessórios de Pintura">Acessórios de Pintura</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="prodBrand">Marca <span class="req">*</span></label>
+                  <input id="prodBrand" type="text" required list="brandSuggestions" placeholder="Ex: Suvinil" />
+                  <datalist id="brandSuggestions">
+                    <option value="Suvinil"></option>
+                    <option value="Coral"></option>
+                    <option value="Sherwin-Williams"></option>
+                    <option value="Lukscolor"></option>
+                    <option value="Atlas"></option>
+                    <option value="Tigre"></option>
+                  </datalist>
+                </div>
+                <div class="form-group">
+                  <label for="prodVolume">Volume / Embalagem <span class="req">*</span></label>
+                  <input id="prodVolume" type="text" required list="volumeSuggestions" placeholder="Ex: 18 L" />
+                  <datalist id="volumeSuggestions">
+                    <option value="900 ml"></option>
+                    <option value="3,6 L"></option>
+                    <option value="18 L"></option>
+                    <option value="3,2 L"></option>
+                    <option value="5 L"></option>
+                    <option value="Unidade"></option>
+                  </datalist>
+                </div>
+              </div>
+
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label for="prodColorName">Cor da tinta <span class="req">*</span></label>
+                  <div class="color-input-group">
+                    <input id="prodColorHex" type="color" value="#F4F4F0" aria-label="Seletor visual da cor" />
+                    <input id="prodColorName" type="text" required placeholder="Ex: Branco Neve" />
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label for="prodCostPrice">Preço de custo (R$) <span class="req">*</span></label>
+                  <input id="prodCostPrice" type="number" step="0.01" min="0" required placeholder="0,00" class="mono" />
+                </div>
+              </div>
+
+              <div class="form-row-3">
+                <div class="form-group">
+                  <label for="prodSalePrice">Preço de venda (R$) <span class="req">*</span></label>
+                  <input id="prodSalePrice" type="number" step="0.01" min="0.01" required placeholder="0,00" class="mono" />
+                </div>
+                <div class="form-group">
+                  <label for="prodQty">Quantidade em estoque <span class="req">*</span></label>
+                  <input id="prodQty" type="number" step="1" min="0" required placeholder="0" class="mono" />
+                </div>
+                <div class="form-group">
+                  <label for="prodMinQty">Estoque mínimo <span class="req">*</span></label>
+                  <input id="prodMinQty" type="number" step="1" min="0" required placeholder="5" class="mono" />
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="prodDescription">Descrição</label>
+                <textarea id="prodDescription" rows="3" placeholder="Rendimento aproximado, acabamento, indicação de superfície e secagem..."></textarea>
+              </div>
+            </div>
+
+            <!-- Pré-visualização da Imagem -->
+            <div class="form-image-col">
+              <label class="field-label">Imagem do produto</label>
+              <div id="prodImagePreviewBox" class="image-preview-box">
+                <img id="prodImagePreview" src="" alt="Pré-visualização do produto" hidden />
+                <div id="prodImagePlaceholder" class="image-placeholder">
+                  <div id="prodPreviewSwatch" class="preview-swatch"></div>
+                  <span>Pré-visualização da embalagem</span>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="prodImageFile" class="btn btn-secondary btn-full upload-label">
+                  Enviar foto do computador
+                </label>
+                <input id="prodImageFile" type="file" accept="image/*" class="sr-only" />
+              </div>
+
+              <div class="form-group">
+                <label for="prodImageUrl">Ou informe o caminho / URL da imagem</label>
+                <input id="prodImageUrl" type="text" placeholder="/src/assets/images/..." />
+              </div>
+
+              <button type="button" id="clearProdImageBtn" class="btn btn-ghost btn-sm">Remover imagem</button>
+            </div>
+          </div>
+
+          <p id="productFormError" class="form-error" role="alert" hidden></p>
+
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-close-modal="productModalBackdrop">Cancelar</button>
+            <button type="submit" id="saveProductBtn" class="btn btn-primary">Salvar produto</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Modal: Detalhes do Produto -->
+    <div id="productDetailBackdrop" class="modal-backdrop" hidden>
+      <div
+        id="productDetailModal"
+        class="modal modal-md"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="detailModalTitle"
+      >
+        <div class="modal-header">
+          <div>
+            <h2 id="detailModalTitle" class="modal-title">Detalhes do Produto</h2>
+            <p id="detailModalSku" class="modal-subtitle mono"></p>
+          </div>
+          <button type="button" class="icon-btn" data-close-modal="productDetailBackdrop" aria-label="Fechar detalhes">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M18 6 6 18M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+        <div id="productDetailBody" class="modal-body"></div>
+      </div>
+    </div>
+
+    <!-- Modal: Movimentação de Estoque (Entrada / Saída) -->
+    <div id="movementModalBackdrop" class="modal-backdrop" hidden>
+      <div
+        id="movementModal"
+        class="modal modal-sm"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="movementModalTitle"
+      >
+        <div class="modal-header">
+          <div>
+            <h2 id="movementModalTitle" class="modal-title">Registrar Movimentação</h2>
+            <p class="modal-subtitle">Atualize o saldo de estoque com registro no histórico.</p>
+          </div>
+          <button type="button" class="icon-btn" data-close-modal="movementModalBackdrop" aria-label="Fechar movimentação">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M18 6 6 18M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <form id="movementForm" novalidate class="modal-body">
+          <div class="form-group">
+            <label for="movProductId">Produto <span class="req">*</span></label>
+            <select id="movProductId" required></select>
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="movType">Tipo <span class="req">*</span></label>
+              <select id="movType" required>
+                <option value="entrada">Entrada (Reposição)</option>
+                <option value="saida">Saída (Venda / Baixa)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="movQty">Quantidade <span class="req">*</span></label>
+              <input id="movQty" type="number" min="1" step="1" required placeholder="1" class="mono" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="movReason">Motivo / Observação <span class="req">*</span></label>
+            <input id="movReason" type="text" required placeholder="Ex: Nota Fiscal 4821 ou Venda balcão" />
+          </div>
+
+          <p id="movementCurrentStock" class="helper-note"></p>
+          <p id="movementFormError" class="form-error" role="alert" hidden></p>
+
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-close-modal="movementModalBackdrop">Cancelar</button>
+            <button type="submit" class="btn btn-primary">Confirmar movimentação</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Modal: Confirmação -->
+    <div id="confirmModalBackdrop" class="modal-backdrop" hidden>
+      <div
+        id="confirmModal"
+        class="modal modal-xs"
+        role="alertdialog"
+        aria-modal="true"
+        aria-labelledby="confirmTitle"
+        aria-describedby="confirmMessage"
+      >
+        <div class="modal-header">
+          <h2 id="confirmTitle" class="modal-title">Confirmar ação</h2>
+          <button type="button" class="icon-btn" data-close-modal="confirmModalBackdrop" aria-label="Fechar confirmação">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M18 6 6 18M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+        <div class="modal-body">
+          <p id="confirmMessage" class="confirm-text"></p>
+          <div class="modal-footer">
+            <button type="button" id="confirmCancelBtn" class="btn btn-secondary">Cancelar</button>
+            <button type="button" id="confirmProceedBtn" class="btn btn-danger">Confirmar</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Área exclusiva para impressão / PDF -->
+    <section id="printQuoteSheet" class="print-only" aria-hidden="true"></section>
+
+    <!-- Notificações Toast -->
+    <div id="toastContainer" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+    <script type="module" src="/script.js"></script>
+  </body>
+</html>
